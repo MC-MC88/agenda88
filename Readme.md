@@ -2,7 +2,7 @@
   <img src="assets/banner.svg" alt="agenda88 banner" width="100%" />
   
   <p>
-    <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge"></a>
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg?style=for-the-badge"></a>
     <a href="manifest.json"><img alt="PWA" src="https://img.shields.io/badge/PWA-Ready-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white"></a>
     <a href="sw.js"><img alt="Offline" src="https://img.shields.io/badge/Offline-Ready-success?style=for-the-badge"></a>
     <img alt="Platforms" src="https://img.shields.io/badge/Platform-Android%20%7C%20iOS%20%7C%20Windows-blue?style=for-the-badge">
@@ -137,19 +137,26 @@ agenda88/
 
 📄 License
 
-Released under the MIT License — see LICENSE.
+Released under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+
+<div align="center">
+  <img src="assets/divider.svg" alt="divider" width="100%" />
+</div>
 
 👤 Author
 
 Mohamed Cheikh — MC88
 
-· GitHub: @MC-MC88
-· Portfolio: MC-MC88.github.io/MC88
-· Email: mohamed005cheikh@gmail.com
-· WhatsApp: +222 30 72 64 75
+<div align="center">
+  <a href="https://github.com/MC-MC88"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-MC--MC88-181717?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://MC-MC88.github.io/MC88/"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-MC88-222222?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="mailto:mohamed005cheikh@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-mohamed005cheikh@gmail.com-d14836?style=for-the-badge&logo=gmail&logoColor=white"></a>
+  <a href="https://wa.me/22230726475"><img alt="WhatsApp" src="https://img.shields.io/badge/WhatsApp-+222_30_72_64_75-25D366?style=for-the-badge&logo=whatsapp&logoColor=white"></a>
+</div>
+
+<br />
 
 <div align="center">
-  <br />
   <strong>Made with care. © 2026 Mohamed Cheikh — MC88.</strong>
 </div>
 ```
