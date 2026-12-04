@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="assets/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@300..700&family=Nunito:wght@400;700;900&family=Pacifico&family=Righteous&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700;900&family=Righteous&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/themes.css">
 <link rel="stylesheet" href="css/layout.css">
@@ -31,16 +31,14 @@
 <body>
 
 <div id="preloader" class="preloader">
-  <div class="preloader-content">
-    <div class="preloader-ring">
-      <svg viewBox="0 0 100 100" width="80" height="80" aria-hidden="true">
-        <circle cx="50" cy="50" r="42" class="ring-track"/>
-        <circle cx="50" cy="50" r="42" class="ring-progress"/>
-      </svg>
-      <span class="preloader-icon">88</span>
+  <div class="preloader-box">
+    <div class="pl-loader">
+      <div class="pl-ring-outer"></div>
+      <div class="pl-ring-inner"></div>
+      <div class="pl-core">88</div>
     </div>
-    <div class="preloader-brand">agenda<span>88</span></div>
-    <div class="preloader-bar"><span></span></div>
+    <div class="pl-text">agenda<span>88</span></div>
+    <div class="pl-bar"><div class="pl-progress"></div></div>
   </div>
 </div>
 
@@ -54,7 +52,7 @@
     <div class="header-actions">
       <button class="install-header-btn hidden" id="installAppBtn" aria-label="Install App">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Install</span>
+        <span class="install-text">Install</span>
       </button>
       <button class="icon-btn" id="searchBtn" aria-label="Search events" title="Search (/)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -177,4 +175,4 @@
 <script src="js/pwa.js"></script>
 <script src="js/app.js"></script>
 </body>
-</html>
+          </html>
