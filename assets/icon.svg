@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="agenda88 icon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f39c12"/>
+      <stop offset="100%" stop-color="#c0392b"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f4f6f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+  <g transform="translate(256 256)">
+    <rect x="-118" y="-130" width="236" height="260" rx="34" fill="url(#cardGrad)"/>
+    <rect x="-118" y="-130" width="236" height="70" rx="34" fill="#2c3e50"/>
+    <rect x="-118" y="-100" width="236" height="30" fill="#2c3e50"/>
+    <circle cx="-66" cy="-104" r="11" fill="#f39c12"/>
+    <circle cx="66" cy="-104" r="11" fill="#f39c12"/>
+    <text x="0" y="68" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-size="130" font-weight="700" fill="#2c3e50">88</text>
+  </g>
+</svg>
