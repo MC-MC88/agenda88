@@ -191,6 +191,48 @@
   transform: rotate(180deg);
 }
 
+.install-header-btn {
+  background: var(--accent);
+  color: #fff;
+  border: var(--bw) solid var(--border);
+  border-radius: var(--r-btn);
+  padding: 0 1.2rem;
+  height: 52px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: .95rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  box-shadow: var(--btn-shadow);
+  cursor: pointer;
+  transition: transform .2s ease, background-color .4s ease, box-shadow .3s ease;
+  animation: popIn .5s cubic-bezier(.175,.885,.32,1.275) both;
+}
+
+[data-theme="neon"] .install-header-btn {
+  color: #0a0a0a;
+  font-weight: 900;
+}
+
+.install-header-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.install-header-btn:hover {
+  transform: translateY(-2px);
+  background: var(--accent-hover);
+}
+
+[data-theme="neon"] .install-header-btn:hover {
+  box-shadow: 0 0 20px var(--accent);
+}
+
+.install-header-btn.hidden {
+  display: none;
+}
+
 .app-main {
   width: 100%;
   max-width: 900px;
@@ -872,42 +914,6 @@
   opacity: 1;
 }
 
-.install-banner {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(120px);
-  background: var(--card-solid);
-  color: var(--text);
-  border: var(--bw) solid var(--border);
-  border-radius: var(--r-btn);
-  padding: .7rem .9rem .7rem 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  box-shadow: var(--shadow);
-  z-index: 1500;
-  opacity: 0;
-  transition: transform .4s cubic-bezier(.175,.885,.32,1.275), opacity .3s ease;
-  max-width: calc(100vw - 2rem);
-}
-
-.install-banner.visible {
-  transform: translateX(-50%) translateY(0);
-  opacity: 1;
-}
-
-.install-text {
-  font-weight: 700;
-  font-size: .9rem;
-}
-
-.install-actions {
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-}
-
 @media (max-width: 700px) {
   body {
     padding: 1rem .8rem env(safe-area-inset-bottom, 1rem);
@@ -930,6 +936,19 @@
   .theme-toggle svg {
     width: 22px;
     height: 22px;
+  }
+  .install-header-btn {
+    height: 44px;
+    padding: 0 .8rem;
+    font-size: .85rem;
+    border-width: 3px;
+  }
+  .install-header-btn span {
+    display: none;
+  }
+  .install-header-btn svg {
+    width: 20px;
+    height: 20px;
   }
   .calendar-container {
     padding: 1.2rem;
@@ -979,9 +998,6 @@
     width: 4px;
     height: 4px;
   }
-  .install-text {
-    font-size: .82rem;
-  }
   .app-footer {
     font-size: .75rem;
     gap: .4rem;
@@ -999,10 +1015,17 @@
     width: 40px;
     height: 40px;
   }
+  .install-header-btn {
+    height: 40px;
+    width: 40px;
+    padding: 0;
+    border-radius: 50%;
+    justify-content: center;
+  }
   .calendar-container {
     padding: .9rem;
   }
   .day {
     font-size: .9rem;
   }
-}
+  }
