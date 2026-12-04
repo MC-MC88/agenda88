@@ -60,3 +60,99 @@ git clone https://github.com/MC-MC88/agenda88.git
 cd agenda88
 python3 -m http.server 8080
 # then open http://localhost:8080
+A local server is required for the Service Worker and PWA install prompt to work (file:// will not register a service worker).
+📱 Install as an app
+
+Android (Chrome / Edge)
+
+1. Open the site.
+2. Tap Install when the banner appears — or use the browser menu → Install app.
+
+iOS (Safari)
+
+1. Open the site in Safari.
+2. Tap the Share button → Add to Home Screen.
+
+Windows (Chrome / Edge)
+
+1. Open the site.
+2. Click the install icon in the address bar — or the in-app Install banner.
+
+---
+
+⌨️ Keyboard shortcuts
+Key Action
+← / → Previous / next month
+t Cycle themes
+/ Open search
+n New event on today
+Esc Close any dialog
+
+🗂 Project structure
+agenda88/
+├── index.html
+├── manifest.json
+├── sw.js
+├── icon-generator.html
+├── assets/
+│   ├── logo.svg
+│   ├── icon.svg
+│   └── favicon.svg
+├── css/
+│   ├── base.css
+│   ├── themes.css
+│   ├── layout.css
+│   └── animations.css
+└── js/
+    ├── storage.js
+    ├── state.js
+    ├── toast.js
+    ├── themes.js
+    ├── calendar.js
+    ├── events.js
+    ├── search.js
+    ├── pwa.js
+    └── app.js
+The code is intentionally split across modules so that each file has one job and the app remains easy to audit and extend.
+
+---
+
+🎨 Generate PNG icons
+
+All major stores want PNG icons. Open icon-generator.html in a browser, download the sizes you need, and place them under assets/icons/ (then update manifest.json).
+
+---
+
+🤝 Contributing
+
+Contributions are welcome. Please read CONTRIBUTING.md and CODE_OF_CONDUCT.md before opening a pull request.
+
+---
+
+🔒 Security
+
+If you find a vulnerability, please read SECURITY.md — do not open a public issue.
+
+---
+
+📄 License
+
+Released under the MIT License — see LICENSE.
+
+---
+
+👤 Author
+
+Mohamed Cheikh — MC88
+
+· GitHub: @MC-MC88
+· Portfolio: MC-MC88.github.io/MC88
+· Email: mohamed005cheikh@gmail.com
+· WhatsApp: +222 30 72 64 75
+
+<div align="center">
+
+Made with care. © 2026 Mohamed Cheikh — MC88.
+
+</div>
+```
