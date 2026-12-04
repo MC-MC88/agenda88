@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120" role="img" aria-label="agenda88 logo">
+  <defs>
+    <linearGradient id="lgBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f39c12"/>
+      <stop offset="100%" stop-color="#c0392b"/>
+    </linearGradient>
+    <linearGradient id="lgCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ecf0f1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(60 60)">
+    <rect x="-42" y="-46" width="84" height="92" rx="16" fill="url(#lgBg)"/>
+    <rect x="-42" y="-46" width="84" height="26" rx="16" fill="#2c3e50"/>
+    <rect x="-42" y="-32" width="84" height="12" fill="#2c3e50"/>
+    <circle cx="-24" cy="-36" r="4.5" fill="#f39c12"/>
+    <circle cx="24" cy="-36" r="4.5" fill="#f39c12"/>
+    <text x="0" y="26" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-size="42" font-weight="700" fill="#ffffff">88</text>
+  </g>
+  <text x="120" y="76" font-family="Fredoka, Arial, sans-serif" font-size="52" font-weight="700" fill="#2c3e50" letter-spacing="-1">agenda<tspan fill="#e67e22">88</tspan></text>
+</svg>
