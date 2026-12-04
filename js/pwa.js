@@ -3,9 +3,11 @@ window.AgendaPwa = (function () {
 
   let deferredPrompt = null;
   let banner = null;
+  let installBtn = null;
 
   function init() {
     banner = document.getElementById('installBanner');
+    installBtn = document.getElementById('installAppBtn');
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -14,22 +16,27 @@ window.AgendaPwa = (function () {
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      if (!window.AgendaStorage.isInstallDismissed()) {
-        banner.classList.add('visible');
-      }
+      if (installBtn) installBtn.classList.remove('hidden');
     });
 
     window.addEventListener('appinstalled', () => {
-      banner.classList.remove('visible');
+      if (installBtn) installBtn.classList.add('hidden');
+      if (banner) banner.classList.remove('visible');
       window.AgendaStorage.dismissInstall();
       window.AgendaToast.show('agenda88 installed');
     });
 
-    document.getElementById('installBtn').addEventListener('click', promptInstall);
-    document.getElementById('dismissInstall').addEventListener('click', () => {
-      banner.classList.remove('visible');
-      window.AgendaStorage.dismissInstall();
-    });
+    if (installBtn) {
+      installBtn.addEventListener('click', promptInstall);
+    }
+
+    if (banner) {
+      document.getElementById('installBtn').addEventListener('click', promptInstall);
+      document.getElementById('dismissInstall').addEventListener('click', () => {
+        banner.classList.remove('visible');
+        window.AgendaStorage.dismissInstall();
+      });
+    }
 
     window.addEventListener('online', () => {
       window.AgendaToast.show('Back online');
@@ -48,7 +55,8 @@ window.AgendaPwa = (function () {
     deferredPrompt.prompt();
     deferredPrompt.userChoice.then((choice) => {
       if (choice.outcome === 'accepted') {
-        banner.classList.remove('visible');
+        if (installBtn) installBtn.classList.add('hidden');
+        if (banner) banner.classList.remove('visible');
       }
       deferredPrompt = null;
     });
