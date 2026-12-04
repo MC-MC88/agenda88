@@ -45,3 +45,32 @@ Open an issue using the **Feature request** template. Explain:
 ### Commit messages
 
 Use short, imperative, present-tense messages:
+feat: add yearly view
+fix: correct month overflow on January
+docs: update keyboard shortcuts
+style: polish neon theme shadows
+refactor: split calendar rendering
+### Code style
+
+- Plain HTML, CSS and vanilla JavaScript.
+- No build step, no bundler.
+- Two-space indentation.
+- No comments in code — the code should read clearly on its own.
+- No external JS dependencies.
+- Keep the app offline-first.
+- Test every theme after visual changes.
+
+## Tests
+
+agenda88 does not ship an automated test suite, but every change should be verified manually:
+
+- Calendar renders correctly for all months.
+- Events can be created, edited (re-created), deleted and searched.
+- Theme switch persists across reloads.
+- Export and import round-trip without data loss.
+- PWA installs on at least one platform.
+- Offline mode works after first load.
+
+## License
+
+By submitting a pull request, you agree that your contribution is licensed under the same MIT License.
