@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agenda88 — Icon Generator</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f4f6f7; color: #2c3e50; padding: 2rem; text-align: center; }
+  h1 { margin-bottom: .5rem; }
+  p { color: #7b8a9b; margin-bottom: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; max-width: 800px; margin: 0 auto; }
+  .item { background: #fff; border-radius: 12px; padding: 1rem; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  .item img { width: 100%; height: auto; border-radius: 8px; }
+  .item span { display: block; margin-top: .5rem; font-size: .8rem; color: #7b8a9b; }
+  .item a { display: inline-block; margin-top: .5rem; font-size: .8rem; color: #e67e22; text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>agenda88 — Icon Generator</h1>
+<p>Right-click any icon → "Save image as…" → put it in <code>assets/icons/</code>.</p>
+<div class="grid" id="grid"></div>
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" id="srcIcon" style="display:none">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f39c12"/>
+      <stop offset="100%" stop-color="#c0392b"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f4f6f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#g1)"/>
+  <g transform="translate(256 256)">
+    <rect x="-118" y="-130" width="236" height="260" rx="34" fill="url(#g2)"/>
+    <rect x="-118" y="-130" width="236" height="70" rx="34" fill="#2c3e50"/>
+    <rect x="-118" y="-100" width="236" height="30" fill="#2c3e50"/>
+    <circle cx="-66" cy="-104" r="11" fill="#f39c12"/>
+    <circle cx="66" cy="-104" r="11" fill="#f39c12"/>
+    <text x="0" y="68" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-size="130" font-weight="700" fill="#2c3e50">88</text>
+  </g>
+</svg>
+
+<script>
+  const SIZES = [72, 96, 128, 144, 152, 192, 384, 512];
+  const grid = document.getElementById('grid');
+  const src = document.getElementById('srcIcon');
+  const svgString = new XMLSerializer().serializeToString(src);
+
+  function makeCanvas(size) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        canvas.getContext('2d').drawImage(img, 0, 0, size, size);
+        resolve(canvas.toDataURL('image/png'));
+      };
+      img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgString)));
+    });
+  }
+
+  (async () => {
+    for (const size of SIZES) {
+      const dataUrl = await makeCanvas(size);
+      const item = document.createElement('div');
+      item.className = 'item';
+      const img = document.createElement('img');
+      img.src = dataUrl;
+      const label = document.createElement('span');
+      label.textContent = size + ' × ' + size;
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = 'icon-' + size + '.png';
+      link.textContent = 'Download';
+      item.appendChild(img);
+      item.appendChild(label);
+      item.appendChild(link);
+      grid.appendChild(item);
+    }
+  })();
+</script>
+</body>
+</html>
